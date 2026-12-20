@@ -12,4 +12,4 @@ Early alpha for NeoForge 1.21.1.
 
 Layers do not yet fall or erode. Erosion and structural support are planned and will be off by default.
 
-Source and issues: https://github.com/brooswit-minecraft/dynamic-terrain
+Source and issues: https://github.com/brooswit-minecraft/legacy-dynamic-terrain
