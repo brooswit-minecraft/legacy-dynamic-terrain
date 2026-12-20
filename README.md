@@ -20,11 +20,11 @@ and modpacks keep recognizing this mod exactly as before — do not install
 this alongside any build still published under the old repository as a
 separate mod; they are the same mod.
 
-**Current state:** consumes the extracted Layered Slopes block family (see
+**Current state:** consumes the extracted Layered Blocks block family (see
 below) and implements `Smoothing.smooth(direction)` and
 `Erosion.erode(amount)`, the material transition registry, the grading
 tool, and cave-ins (epic MINECRAFT-58). Automatic worldgen surface
-smoothing moved out to the standalone Layered Slopes Smooth Terrain mod, and
+smoothing moved out to the standalone Layered Block Generation mod, and
 entity footfall/landing erosion moved out to Layered Slopes Dynamic Paths
 (see below). Driving-surface physics is not yet implemented.
 
@@ -46,7 +46,7 @@ how they respond.**
 Design source: Confluence space BROOSWITMINECRAFT, "Consulting from an
 Outsider — Dynamic Terrain, Erosion & Driving Surface Physics".
 
-## Layered Slopes dependency (MINECRAFT-499)
+## Layered Blocks dependency (MINECRAFT-499)
 
 The layered floor/ceiling block family (`LayeredBlock`/`LayeredGrassBlock`,
 `LayerMath`, `Anchor`) moved to its own mod,
@@ -57,10 +57,10 @@ is now a **required** dependency (`neoforge.mods.toml`,
 `SmoothRules`), erosion, cave-ins and grading-tool code consumes those
 classes via `LayeredMaterials`, but no longer registers the blocks itself.
 Every layered block/item kept its pre-split `dynamicterrain` registry
-name — Layered Slopes registers them under that namespace specifically for
+name — Layered Blocks registers them under that namespace specifically for
 this — so an existing save with `dynamicterrain:layered_dirt` etc. placed
 keeps resolving once this mod is upgraded past the split **with Layered
-Slopes installed alongside it**. Grading tools, manual smoothing/terrain
+Blocks installed alongside it**. Grading tools, manual smoothing/terrain
 editing, erosion/cave-ins and driving-surface physics all stay here; only
 the block family itself moved here from this mod — and (see below)
 automatic worldgen smoothing moved out of it entirely.
@@ -72,14 +72,14 @@ Automatic worldgen surface smoothing (`SmoothSurfaceFeature`, the
 configured-feature/placed-feature/biome-modifier resources) moved to its
 own mod, [Layered Block Generation](https://github.com/brooswit-minecraft/layered-block-generation) (formerly Layered Slopes Smooth Terrain,
 also known as Smooth Slopes),
-which depends on Layered Slopes directly and does **not** depend on this
+which depends on Layered Blocks directly and does **not** depend on this
 mod at all. This mod no longer registers or runs that feature. Manual
 grading (`/dtsmooth`, the grading tool), erosion, cave-ins and driving-
 surface physics are unaffected — only automatic newly-generated-chunk
-smoothing moved. Install Layered Slopes Smooth Terrain alongside Layered Slopes to keep
+smoothing moved. Install Layered Block Generation alongside Layered Blocks to keep
 newly generated terrain smoothed; an existing `worldgenSmoothing = false`
-in `config/dynamicterrain-server.toml` is migrated forward as Smooth
-Slopes' own default on its first config write (see its own README), so an
+in `config/dynamicterrain-server.toml` is migrated forward as Layered
+Block Generation's own default on its first config write (see its own README), so an
 explicit opt-out here is not silently re-enabled by the split.
 
 ## Layered Slope Dynamic Paths split (MINECRAFT-512)
@@ -88,11 +88,11 @@ Entity movement/landing erosion (`EntityErosion`, `EntityMath`, and the
 `entityErosion` config key) moved to its own mod,
 [Layered Slopes Dynamic Paths](https://github.com/brooswit-minecraft/layered-slopes-dynamic-paths)
 (formerly Layered Slope Dynamic Paths),
-which depends on Layered Slopes directly and does **not** depend on this
+which depends on Layered Blocks directly and does **not** depend on this
 mod at all. This mod no longer registers or runs walking/landing footfall
 erosion. Manual grading, water/heat/vehicle erosion, cave-ins and driving-
 surface physics are unaffected — only entity-footfall-driven erosion
-moved. Install Layered Slopes Dynamic Paths alongside Layered Slopes to
+moved. Install Layered Slopes Dynamic Paths alongside Layered Blocks to
 keep mobs/players wearing down the ground they walk and land on; an
 existing `entityErosion = false` has no equivalent migration path here
 (the key is simply removed): set the new mod's own `walkErosion`/
@@ -108,22 +108,22 @@ runs any footfall erosion of its own, by design.
 [Layered Blocks' GitHub release](https://github.com/brooswit-minecraft/layered-blocks/releases/tag/v0.2.0)
 and verifies it against that pinned hash before every build, failing
 loudly on a mismatch or on a missing/placeholder pin. The dependency is
-one-way: install Layered Slopes 0.2.0+ alongside this mod, since
+one-way: install Layered Blocks 0.2.0+ alongside this mod, since
 `neoforge.mods.toml` declares it as required and NeoForge refuses to load
-this mod without it — but Layered Slopes itself runs fully standalone and
+this mod without it — but Layered Blocks itself runs fully standalone and
 has no dependency on this mod (see its own README).
 
 **Automated evidence (hosted CI, `ci.yml`):**
 - `build`: compiles and tests against the real downloaded/verified Layered
-  Slopes 0.2.0 jar, then runs `runGameTestServer` with both mods coinstalled
+  Blocks 0.2.0 jar, then runs `runGameTestServer` with both mods coinstalled
   (`CoinstalledGameTests`) — proving `LayeredMaterials`' vanilla-block
-  lookups resolve to Layered Slopes' real registered blocks, and that a
+  lookups resolve to Layered Blocks' real registered blocks, and that a
   placed `dynamicterrain:layered_dirt` is still tagged for `CaveIns` with
   both mods actually loaded together, not just compiled together.
 - `legacy-save-acceptance`: boots the actual pre-extraction build (this
   branch's merge-base with `main`) as a dedicated server, places
   representative layered blocks, saves the world to disk; then boots this
-  mod's current head plus the real Layered Slopes release against that
+  mod's current head plus the real Layered Blocks release against that
   same saved world and reads the blocks back over RCON — proving a
   genuine legacy-world upgrade across the split, including a self-check
   that a deliberately wrong assertion is correctly rejected
@@ -134,7 +134,7 @@ has no dependency on this mod (see its own README).
 rendered frames, player-driven placement/collision feel) has not been
 performed. Everything else MINECRAFT-499 required — standalone/coinstalled
 load, client/server classloading and grass-tint rendering (see
-Layered Slopes' own README), legacy registry/state resolution, and a real
+Layered Blocks' own README), legacy registry/state resolution, and a real
 save/reload upgrade across the split — has hosted, reproducible evidence
 per the jobs above.
 
