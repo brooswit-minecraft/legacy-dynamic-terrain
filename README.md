@@ -50,7 +50,7 @@ Outsider — Dynamic Terrain, Erosion & Driving Surface Physics".
 
 The layered floor/ceiling block family (`LayeredBlock`/`LayeredGrassBlock`,
 `LayerMath`, `Anchor`) moved to its own mod,
-[Layered Slopes](https://github.com/brooswit-minecraft/layered-slopes), and
+[Layered Blocks](https://github.com/brooswit-minecraft/layered-blocks) (formerly Layered Slopes), and
 is now a **required** dependency (`neoforge.mods.toml`,
 `compileOnly`+`runtimeOnly` on its release jar — see `build.gradle`'s
 `downloadLayeredSlopes` task): this mod's manual-smoothing (`Smoothing`/
@@ -70,8 +70,8 @@ automatic worldgen smoothing moved out of it entirely.
 Automatic worldgen surface smoothing (`SmoothSurfaceFeature`, the
 `worldgenSmoothing` config key, and the `smooth_surface` feature/
 configured-feature/placed-feature/biome-modifier resources) moved to its
-own mod, [Layered Slopes Smooth Terrain](https://github.com/brooswit-minecraft/layered-slopes-smooth-terrain)
-(formerly Smooth Slopes),
+own mod, [Layered Block Generation](https://github.com/brooswit-minecraft/layered-block-generation) (formerly Layered Slopes Smooth Terrain,
+also known as Smooth Slopes),
 which depends on Layered Slopes directly and does **not** depend on this
 mod at all. This mod no longer registers or runs that feature. Manual
 grading (`/dtsmooth`, the grading tool), erosion, cave-ins and driving-
@@ -105,7 +105,7 @@ runs any footfall erosion of its own, by design.
 `layeredslopes_version=0.2.0` and that release's actual SHA-512.
 `build.gradle`'s `downloadLayeredSlopes` task fetches
 `layeredslopes-0.2.0.jar` from
-[Layered Slopes' GitHub release](https://github.com/brooswit-minecraft/layered-slopes/releases/tag/v0.2.0)
+[Layered Blocks' GitHub release](https://github.com/brooswit-minecraft/layered-blocks/releases/tag/v0.2.0)
 and verifies it against that pinned hash before every build, failing
 loudly on a mismatch or on a missing/placeholder pin. The dependency is
 one-way: install Layered Slopes 0.2.0+ alongside this mod, since

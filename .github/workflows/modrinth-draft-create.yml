@@ -64,8 +64,8 @@ env:
   TITLE: Dynamic Terrain
   PROJECT_TYPE: mod
   LICENSE: MIT
-  SOURCE_URL: https://github.com/brooswit-minecraft/dynamic-terrain
-  ISSUES_URL: https://github.com/brooswit-minecraft/dynamic-terrain/issues
+  SOURCE_URL: https://github.com/brooswit-minecraft/legacy-dynamic-terrain
+  ISSUES_URL: https://github.com/brooswit-minecraft/legacy-dynamic-terrain/issues
 
   # Calls below: see the README's "Releasing to Modrinth"
   # section (or the ticket comment) for the one-line reasoning behind each.
