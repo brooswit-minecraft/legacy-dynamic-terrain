@@ -25,8 +25,8 @@ below) and implements `Smoothing.smooth(direction)` and
 `Erosion.erode(amount)`, the material transition registry, the grading
 tool, and cave-ins (epic MINECRAFT-58). Automatic worldgen surface
 smoothing moved out to the standalone Layered Block Generation mod, and
-entity footfall/landing erosion moved out to Layered Slopes Dynamic Paths
-(see below). Driving-surface physics is not yet implemented.
+entity footfall/landing erosion moved out to Dynamic Paths, now part of Layered
+Block Vanilla Immersion (see below). Driving-surface physics is not yet implemented.
 
 ## Architecture principle
 
@@ -86,19 +86,20 @@ explicit opt-out here is not silently re-enabled by the split.
 
 Entity movement/landing erosion (`EntityErosion`, `EntityMath`, and the
 `entityErosion` config key) moved to its own mod,
-[Layered Slopes Dynamic Paths](https://github.com/brooswit-minecraft/layered-slopes-dynamic-paths)
-(formerly Layered Slope Dynamic Paths),
-which depends on Layered Blocks directly and does **not** depend on this
+Dynamic Paths (mod id `layeredslopedynamicpaths`, formerly the standalone Layered Slopes
+Dynamic Paths), which now ships inside
+[Layered Block Vanilla Immersion](https://github.com/brooswit-minecraft/layered-block-vanilla-immersion)
+and depends on Layered Blocks directly and does **not** depend on this
 mod at all. This mod no longer registers or runs walking/landing footfall
 erosion. Manual grading, water/heat/vehicle erosion, cave-ins and driving-
 surface physics are unaffected — only entity-footfall-driven erosion
-moved. Install Layered Slopes Dynamic Paths alongside Layered Blocks to
+moved. Install Layered Block Vanilla Immersion alongside Layered Blocks to
 keep mobs/players wearing down the ground they walk and land on; an
 existing `entityErosion = false` has no equivalent migration path here
 (the key is simply removed): set the new mod's own `walkErosion`/
 `landingErosion` config to `false` instead if you want that preference to
 carry forward. Upgrading this mod past this split and also installing
-Layered Slopes Dynamic Paths does not double-erode: this mod no longer
+Layered Block Vanilla Immersion does not double-erode: this mod no longer
 runs any footfall erosion of its own, by design.
 
 **Required dependency, real release:** `gradle.properties` pins
