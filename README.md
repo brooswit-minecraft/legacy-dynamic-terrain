@@ -114,6 +114,17 @@ one-way: install Layered Blocks 0.2.0+ alongside this mod, since
 this mod without it — but Layered Blocks itself runs fully standalone and
 has no dependency on this mod (see its own README).
 
+**Installing with Layered Block Vanilla Immersion 0.5.0 or newer:** this
+mod itself only asks for Layered Blocks 0.2.0 or newer, but Vanilla
+Immersion 0.5.0 (the combined Grading and Dynamic Paths mod this mod
+requires through `layeredslopegrading`) asks for Layered Blocks 0.3.0 or
+newer. Install a Layered Blocks release that meets both, so 0.3.0 or newer.
+When upgrading from the standalone mods, remove the old
+`layeredslopedynamicpaths-*.jar` from `mods/`: it duplicates a mod id
+inside the combined jar and NeoForge refuses to start with both present.
+An old standalone `layeredslopegrading-0.4.x` jar is ignored, but remove it
+too (see Vanilla Immersion's upgrade guide).
+
 **Automated evidence (hosted CI, `ci.yml`):**
 - `build`: compiles and tests against the real downloaded/verified Layered
   Blocks 0.2.0 jar, then runs `runGameTestServer` with both mods coinstalled

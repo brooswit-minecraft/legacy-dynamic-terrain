@@ -29,12 +29,12 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * Entry point. The layered block family itself lives in the Layered Slopes mod (MINECRAFT-499);
+ * Entry point. The layered block family itself lives in the Layered Blocks mod (MINECRAFT-499);
  * this class wires Dynamic Terrain's own erosion and driving-surface systems to that extracted
- * block API via {@link LayeredMaterials}. Worldgen smoothing moved to the standalone Smooth
- * Slopes mod (MINECRAFT-500); manual grading and the vanilla-block-to-layered-block
- * {@code LayeredMaterials} registration itself moved to the standalone Layered Slope Grading mod
- * (MINECRAFT-511, Jira comments 52878/52881) -- that mod now populates {@link LayeredMaterials}
+ * block API via {@link LayeredMaterials}. Worldgen smoothing moved to the standalone Layered
+ * Block Generation mod (formerly Smooth Slopes, MINECRAFT-500); manual grading and the vanilla-block-to-layered-block
+ * {@code LayeredMaterials} registration itself moved to Layered Block Vanilla Immersion
+ * (formerly the standalone Layered Slope Grading mod; MINECRAFT-511, Jira comments 52878/52881) -- that mod now populates {@link LayeredMaterials}
  * at its own class-load time via the required {@code layeredslopegrading} dependency, so this
  * class no longer runs a duplicate copy of that registration.
  */
@@ -64,7 +64,7 @@ public class DynamicTerrainMod {
         LOGGER.info("Dynamic Terrain scaffold loaded");
     }
 
-    /** Debug and misc commands. The /dtsmooth command moved to the Layered Slope Grading mod (MINECRAFT-511). */
+    /** Debug and misc commands. The /dtsmooth command moved to Layered Block Vanilla Immersion (MINECRAFT-511). */
     private void registerCommands(RegisterCommandsEvent event) {
         // Debug entry point for erode(): /dterode <pos> <amount>. Respects the erosionEnabled config.
         event.getDispatcher().register(Commands.literal("dterode")
