@@ -80,7 +80,9 @@ tasks.register("downloadLayeredSlopes") {
     }
 }
 
-// layered-slope-grading provides the Smoothing/LayeredMaterials classes Erosion.java consumes,
+// Layered Block Vanilla Immersion (mod id layeredslopegrading, repo
+// brooswit-minecraft/layered-block-vanilla-immersion, formerly layered-slope-grading) provides the
+// Smoothing/LayeredMaterials classes Erosion.java consumes,
 // and the GradingTool/dtsmooth-command player interaction that used to live in this mod
 // (MINECRAFT-511 extraction). Required, not optional, same rationale as layered-slopes above:
 // this mod cannot function without the real Smoothing.smooth() mechanics, so this goes on
@@ -105,18 +107,18 @@ tasks.register("downloadLayeredSlopeGrading") {
         if (pinnedLayeredSlopeGradingVersion == "UNRELEASED") {
             throw new GradleException("layeredslopegrading_version/layeredslopegrading_sha512 in gradle.properties are " +
                     "still the MINECRAFT-511 placeholder -- fill them in with the real " +
-                    "brooswit-minecraft/layered-slope-grading release before building, or pass " +
+                    "brooswit-minecraft/layered-block-vanilla-immersion release before building, or pass " +
                     "-PlayeredslopeGradingLocalJar=<path> for paired-PR integration validation only.")
         }
         def target = layeredSlopeGradingJar.get().asFile
         target.parentFile.mkdirs()
-        def url = "https://github.com/brooswit-minecraft/layered-slope-grading/releases/download/v${pinnedLayeredSlopeGradingVersion}/layeredslopegrading-${pinnedLayeredSlopeGradingVersion}.jar"
+        def url = "https://github.com/brooswit-minecraft/layered-block-vanilla-immersion/releases/download/v${pinnedLayeredSlopeGradingVersion}/layeredslopegrading-${pinnedLayeredSlopeGradingVersion}.jar"
         new URL(url).withInputStream { input -> target.withOutputStream { it << input } }
         def digest = java.security.MessageDigest.getInstance("SHA-512")
         def actual = digest.digest(target.bytes).encodeHex().toString()
         if (actual != pinnedLayeredSlopeGradingSha512) {
             target.delete()
-            throw new GradleException("layered-slope-grading ${pinnedLayeredSlopeGradingVersion} sha512 mismatch: ${actual}")
+            throw new GradleException("layeredslopegrading ${pinnedLayeredSlopeGradingVersion} sha512 mismatch: ${actual}")
         }
     }
 }
